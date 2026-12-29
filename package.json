@@ -1,0 +1,27 @@
+{
+  "name": "naughty-or-nice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Santa's desk agent for your GitHub inbox. It sorts, quotes and drafts. Nothing is posted until you stamp it.",
+  "license": "Apache-2.0",
+  "author": "Bytes2Pro",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "round": "node src/round.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc",
+    "e2e": "node scripts/e2e.mjs",
+    "deploy": "sh scripts/deploy.sh",
+    "connect": "node scripts/connect-github.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  }
+}

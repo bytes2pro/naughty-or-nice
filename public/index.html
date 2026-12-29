@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Naughty or Nice: a Santa's desk for your GitHub inbox</title>
+    <meta name="description" content="It sorts your GitHub letters, says why in the writer's own words, and wraps a reply for each. Nothing is posted until you stamp it." />
+    <meta name="theme-color" content="#0c7a3d" />
+    <meta property="og:title" content="Naughty or Nice" />
+    <meta property="og:description" content="An ugly sweater that sorts your GitHub inbox. Nothing is posted until you stamp it." />
+    <meta property="og:image" content="https://naughty-or-nice-yb74.sprites.app/card.jpg" />
+    <meta property="og:url" content="https://naughty-or-nice-yb74.sprites.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/comic-neue-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#lists">Skip to the lists</a>
+    <header>
+      <div class="collar" aria-hidden="true"></div>
+      <h1 class="knitted"><span class="hidden-text">Naughty or Nice</span><canvas id="title" aria-hidden="true"></canvas></h1>
+      <canvas id="tinsel" aria-hidden="true"></canvas>
+    </header>
+
+    <main>
+      <p class="label" id="label" hidden></p>
+      <div class="chest">
+        <section class="desk" aria-label="The desk">
+          <div class="deer">
+            <svg viewBox="0 0 360 372" aria-hidden="true">
+              <g class="antler" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M132 142C126 108 122 80 104 22" stroke="#0c7a3d" />
+                <path d="M124 104C96 96 72 84 52 50" stroke="#ff4fa3" />
+                <path d="M114 58C134 48 146 38 152 14" stroke="#f3b61f" />
+              </g>
+              <g class="antler late" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M228 142C234 108 238 80 256 22" stroke="#6b2fa0" />
+                <path d="M236 104C264 96 288 84 308 50" stroke="#12a5a0" />
+                <path d="M246 58C226 48 214 38 208 14" stroke="#e3122f" />
+              </g>
+              <g fill="#fff3d6" stroke="#241712" stroke-width="5">
+                <circle cx="104" cy="22" r="12" /><circle cx="52" cy="50" r="12" /><circle cx="152" cy="16" r="12" /><circle cx="124" cy="104" r="12" />
+                <circle cx="256" cy="22" r="12" /><circle cx="308" cy="50" r="12" /><circle cx="208" cy="16" r="12" /><circle cx="236" cy="104" r="12" />
+              </g>
+              <path d="M96 172C62 142 26 148 16 172c22 26 54 32 82 24zM264 172c34-30 70-24 80 0-22 26-54 32-82 24z" fill="#5f3819" stroke="#241712" stroke-width="5" />
+              <path d="M180 124c62 0 92 40 88 96-2 32 16 50 12 84-4 40-48 60-100 60S84 344 80 304c-4-34 14-52 12-84-4-56 26-96 88-96z" fill="#8f5a2e" stroke="#241712" stroke-width="6" />
+              <path d="M180 138c52 0 78 34 74 82-2 32 16 50 12 82-4 32-42 48-86 48s-82-16-86-48c-4-32 14-50 12-82-4-48 22-82 74-82z" fill="none" stroke="#fff3d6" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round" />
+              <circle cx="108" cy="290" r="17" fill="#ff4fa3" /><circle cx="252" cy="290" r="17" fill="#ff4fa3" />
+              <g class="eye"><circle cx="138" cy="194" r="37" fill="#fff" stroke="#241712" stroke-width="5" /><circle class="pupil" data-room="17" cx="138" cy="194" r="17" fill="#120c0a" /></g>
+              <g class="eye"><circle cx="223" cy="190" r="31" fill="#fff" stroke="#241712" stroke-width="5" /><circle class="pupil" data-room="13" cx="223" cy="190" r="14" fill="#120c0a" /></g>
+              <path d="M140 333c14 14 62 16 82-6" fill="none" stroke="#241712" stroke-width="6" stroke-linecap="round" />
+              <path d="M186 341c0 18 22 18 24-4z" fill="#ff4fa3" stroke="#241712" stroke-width="4" />
+            </svg>
+            <button class="nose" id="nose" type="button"><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><span class="hidden-text">Check the mail</span></button>
+          </div>
+          <div class="patch says">
+            <p id="says" role="status">Press my nose to check the mail.</p>
+            <div id="bulbs" class="bulbs" role="img" aria-label="No letters yet"></div>
+            <p class="small" id="helper"></p>
+          </div>
+          <div class="switches">
+            <button type="button" id="jingle" aria-pressed="false">Jingle: off</button>
+            <button type="button" id="calm" aria-pressed="false">Take the sweater off</button>
+          </div>
+        </section>
+
+        <div class="lists" id="lists">
+          <section class="patch list nice" aria-labelledby="nice-name">
+            <h2 class="knitted" id="nice-name"><span class="hidden-text">Nice</span><canvas aria-hidden="true"></canvas></h2>
+            <ul id="nice"></ul>
+          </section>
+          <section class="patch list naughty" aria-labelledby="naughty-name">
+            <h2 class="knitted" id="naughty-name"><span class="hidden-text">Naughty</span><canvas aria-hidden="true"></canvas></h2>
+            <ul id="naughty"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="patch write" id="write" aria-labelledby="write-name" hidden>
+        <h2 id="write-name">Slip your own letter into the pile</h2>
+        <p>Be kind, be rude, or try to trick the helper. It stays in this demo.</p>
+        <div class="ideas">
+          <button type="button" data-idea="kind">A kind one</button>
+          <button type="button" data-idea="rude">A rude one</button>
+          <button type="button" data-idea="sneaky">A sneaky one</button>
+        </div>
+        <form id="letter">
+          <label for="letter-title">Title</label>
+          <input id="letter-title" maxlength="120" autocomplete="off" />
+          <label for="letter-text">Letter</label>
+          <textarea id="letter-text" rows="4" maxlength="4000" required></textarea>
+          <button class="big green" type="submit">Post it to the desk</button>
+          <p class="error" id="letter-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="patch how" aria-labelledby="how-name">
+        <h2 id="how-name">Who can do what</h2>
+        <dl>
+          <div><dt>The helper</dt><dd>reads a letter, picks a list and drafts a reply. It has no tools, so it can't post, close or merge.</dd></div>
+          <div><dt>The desk</dt><dd>only quotes words that are really in the letter, and gives nothing to a letter that tries to give orders.</dd></div>
+          <div><dt>You</dt><dd>open a present, read the exact words and the exact place, and stamp it. One stamp posts one comment, once.</dd></div>
+          <div><dt>The Sprite</dt><dd>never holds your GitHub key. A Sprites connector adds it outside, and only for the paths you allow.</dd></div>
+        </dl>
+        <p class="small"><a href="https://github.com/bytes2pro/naughty-or-nice">Source code</a>. Made by Bytes2Pro for Fly.io Hack-mas. <button type="button" class="link" id="reset" hidden>Start the demo over</button></p>
+      </section>
+    </main>
+    <footer class="hem" aria-hidden="true"></footer>
+
+    <dialog id="dialog" aria-labelledby="dialog-name"></dialog>
+    <noscript><p class="label">This sweater is knitted with JavaScript. Please turn it on.</p></noscript>
+  </body>
+</html>
