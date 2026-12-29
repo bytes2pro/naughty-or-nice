@@ -59,7 +59,7 @@ fly sprites network-policy set -o personal -s nice-desk --file scripts/sealed.js
 sh scripts/deploy.sh nice-desk GITHUB_REPO=... GITHUB_ME=... MODEL_URL=connector:openai/v1 MODEL_NAME=...
 ```
 
-`connector:openai/v1` means the Sprites connector called `openai`, so that key stays outside the Sprite too. Put facts and your tone of voice in `house-notes.md`.
+`connector:openai/v1` means the Sprites connector called `openai`, so that key stays outside the Sprite too. Our own live desk uses `connector:openrouter/v1` with `anthropic/claude-sonnet-5.6`, on a key with a $2 limit. Put facts and your tone of voice in `house-notes.md`.
 
 ## Who can do what
 
@@ -81,7 +81,7 @@ The rules a stamp has to pass, all in [`src/desk.ts`](src/desk.ts):
 
 - The check for trick letters is a list of patterns. Someone will get past it. That is why the helper has no tools and why you hold the stamp.
 - Connector rules limit paths, not kinds of request. The address that reads an issue could also close it. This code only ever adds a comment, but that is a promise of the code, not of the connector.
-- The live desk is tested against a stand-in for GitHub's API, in `test/`.
+- The automated tests use a stand-in for GitHub's API, in `test/`. The live desk has also been tried on this repository: see [issue 1](https://github.com/bytes2pro/naughty-or-nice/issues/1), where a stamped reply was posted through the connector. That first draft came from the scripted helper.
 - The demo keeps each visitor's desk in memory, so it can be lost when the Sprite sleeps.
 
 ## Check it
